@@ -1,0 +1,6 @@
+{
+  "name": "HealthMate AI",
+  "description": "Personal healthcare, nutrition, hydration, workout, and wellness multi-agent companion designed for Indian and international users.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,151 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --hm-bg: #F5F9F8;
+    --hm-text: #172B3A;
+    --hm-accent: #0F9F76;
+    color-scheme: light;
+  }
+
+  .dark {
+    --hm-bg: #08111F;
+    --hm-text: #F5F8FC;
+    --hm-accent: #20D6A1;
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--hm-bg);
+    color: var(--hm-text);
+    transition: background-color 220ms ease, color 220ms ease;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Multi-layered atmospheric canvas */
+.hm-atmosphere {
+  background-color: #F5F9F8;
+  background-image:
+    radial-gradient(64rem 38rem at 12% -6%, rgba(32, 214, 161, 0.11), transparent 65%),
+    radial-gradient(52rem 32rem at 92% 8%, rgba(57, 198, 230, 0.09), transparent 60%),
+    linear-gradient(to right, rgba(23, 43, 58, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 43, 58, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+}
+
+.dark .hm-atmosphere {
+  background-color: #08111F;
+  background-image:
+    radial-gradient(64rem 38rem at 12% -6%, rgba(32, 214, 161, 0.085), transparent 65%),
+    radial-gradient(52rem 32rem at 92% 8%, rgba(57, 198, 230, 0.075), transparent 60%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.026) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.026) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+}
+
+/* Primary glassmorphism surfaces */
+.hm-glass {
+  background-color: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(203, 213, 225, 0.72);
+  box-shadow: 0 10px 28px -16px rgba(15, 23, 42, 0.12);
+}
+
+.dark .hm-glass {
+  background-color: rgba(20, 35, 56, 0.74);
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 16px 36px -18px rgba(0, 0, 0, 0.55);
+}
+
+.hm-surface {
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(203, 213, 225, 0.8);
+}
+
+.dark .hm-surface {
+  background-color: rgba(16, 28, 45, 0.92);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+.hm-input {
+  background-color: #FFFFFF;
+  color: #172B3A;
+  border: 1px solid #CBD5E1;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.dark .hm-input {
+  background-color: #0D1829;
+  color: #F5F8FC;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.hm-input:focus {
+  outline: none;
+  border-color: #10B981;
+  box-shadow: 0 0 0 3px rgba(32, 214, 161, 0.18);
+}
+
+/* Subtle domain-distinctive card gradients (never flat clones) */
+.hm-card-nutrition {
+  background-image: radial-gradient(28rem 16rem at 100% 0%, rgba(16, 185, 129, 0.08), transparent 70%);
+}
+.dark .hm-card-nutrition {
+  background-image: radial-gradient(28rem 16rem at 100% 0%, rgba(32, 214, 161, 0.10), transparent 70%);
+}
+
+.hm-card-hydration {
+  background-image: radial-gradient(28rem 16rem at 100% 0%, rgba(14, 165, 233, 0.08), transparent 70%);
+}
+.dark .hm-card-hydration {
+  background-image: radial-gradient(28rem 16rem at 100% 0%, rgba(57, 198, 230, 0.11), transparent 70%);
+}
+
+.hm-card-workout {
+  background-image: radial-gradient(28rem 16rem at 100% 0%, rgba(245, 158, 11, 0.07), transparent 70%);
+}
+.dark .hm-card-workout {
+  background-image: radial-gradient(28rem 16rem at 100% 0%, rgba(251, 191, 36, 0.09), transparent 70%);
+}
+
+.hm-card-sleep {
+  background-image: radial-gradient(28rem 16rem at 100% 0%, rgba(99, 102, 241, 0.07), transparent 70%);
+}
+.dark .hm-card-sleep {
+  background-image: radial-gradient(28rem 16rem at 100% 0%, rgba(129, 140, 248, 0.10), transparent 70%);
+}
+
+.hm-card-ai {
+  background-image: radial-gradient(32rem 18rem at 0% 0%, rgba(32, 214, 161, 0.09), transparent 70%);
+}
+.dark .hm-card-ai {
+  background-image: radial-gradient(32rem 18rem at 0% 0%, rgba(32, 214, 161, 0.12), transparent 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
